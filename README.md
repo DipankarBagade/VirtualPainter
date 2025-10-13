@@ -60,6 +60,7 @@ Run the Project:
 ```bash
 python virtual_painter.py
 ```
+---
 
 ## 🧠 How It Works (Logic Breakdown)
 
@@ -69,6 +70,8 @@ python virtual_painter.py
 - Draw on Canvas: A blank NumPy array (same size as frame) is used to draw persistent strokes.
 - Merge Layers: The drawing canvas is combined with the webcam feed using cv2.addWeighted().
 
+---
+
 ## 🕹️ User Controls
 
 | Key   | Action               |
@@ -76,9 +79,12 @@ python virtual_painter.py
 | `c`   | Clear the canvas     |
 | `Esc` | Exit the application |
 
+---
+
 ## 🚀 Future Enhancements
 
 - 🖌️ Add color and brush-size selection via hand gestures
 - ✋ Add eraser mode (using different fingers)
 - 🎥 Integrate recording/screenshot feature
 - 🧠 Add hand gesture classification with a CNN model
+
