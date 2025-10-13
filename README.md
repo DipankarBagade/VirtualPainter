@@ -37,3 +37,6 @@ Clone the repository:
 ```bash
 git clone https://github.com/DipankarBagade/VirtualPainter.git
 cd VirtualPainter
+
+### 2️⃣ Create a Virtual Environment
+
