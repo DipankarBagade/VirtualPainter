@@ -1,90 +1,30 @@
-# 🎨 Virtual Painter using OpenCV + MediaPipe
+# Virtual Painter
 
-A real-time **gesture-controlled virtual painting app** built with **OpenCV**, **MediaPipe**, and **Python**.  
-Use your **index finger** as a virtual brush to draw in the air — no mouse, no touch!
+![Draw in the air. Your fingertip becomes the brush.](https://raw.githubusercontent.com/DipankarBagade/DipankarBagade/main/cards/0.svg)
 
----
+[Python source](src/virtual_painter.py) · [Dependencies](requirements.txt)
 
-## 🧠 Project Overview
+## How it works
 
-This project uses **AI-based hand tracking** to detect the user’s hand and finger positions in real time.  
-The index finger tip acts as a brush pointer, allowing you to draw on a virtual canvas directly through your webcam.
+```mermaid
+flowchart LR
+    A["Webcam"] --> B["Track hand"] --> C["Locate fingertip"] --> D["Paint on canvas"]
+```
 
-**Key Highlights:**
-- ✋ Real-time hand detection and tracking using MediaPipe
-- 🎨 Draw in the air using your index finger
-- 🧹 Press **‘C’** to clear the canvas
-- 🚪 Press **‘ESC’** to exit
-- 🪄 Built purely with Python — no external hardware needed
+Point your index finger at the webcam to draw. The program follows landmark 8 and blends each stroke into a persistent canvas.
 
----
+## Run locally
 
-## 🧩 Tech Stack
-
-| Component | Description |
-|------------|--------------|
-| **Python** | Programming language |
-| **OpenCV** | Real-time computer vision and image processing |
-| **MediaPipe** | Hand and landmark detection |
-| **NumPy** | Canvas and array manipulation |
-
----
-
-## ⚙️ Installation & Setup
-
-Clone the repository:
+Use a Python environment with webcam access. Run from the repository root.
 
 ```bash
-git clone https://github.com/DipankarBagade/VirtualPainter.git
-cd VirtualPainter
+python -m pip install opencv-python numpy "mediapipe==0.10.21"
+python src/virtual_painter.py
 ```
-Create a Virtual Environment:
 
-```bash 
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# OR macOS / Linux
-source venv/bin/activate
-```
-Install Dependencies:
+Press **C** to clear the canvas and **Esc** to quit. The script uses the legacy MediaPipe Hands interface.
 
-```bash
-pip install opencv-python numpy mediapipe-silicon
-```
-(Or if using Python ≤ 3.12:)
-```bash
-pip install mediapipe
-```
-Run the Project:
-```bash
-python virtual_painter.py
-```
----
+## Next experiments
 
-## 🧠 How It Works (Logic Breakdown)
-
-- Capture Frame: The webcam feed is read using OpenCV.
-- Detect Hands: MediaPipe identifies hand landmarks (like fingertips).
-- Track Index Finger: Coordinates of landmark 8 (index fingertip) are used as the drawing point.
-- Draw on Canvas: A blank NumPy array (same size as frame) is used to draw persistent strokes.
-- Merge Layers: The drawing canvas is combined with the webcam feed using cv2.addWeighted().
-
----
-
-## 🕹️ User Controls
-
-| Key   | Action               |
-| ----- | -------------------- |
-| `c`   | Clear the canvas     |
-| `Esc` | Exit the application |
-
----
-
-## 🚀 Future Enhancements
-
-- 🖌️ Add color and brush-size selection via hand gestures
-- ✋ Add eraser mode (using different fingers)
-- 🎥 Integrate recording/screenshot feature
-- 🧠 Add hand gesture classification with a CNN model
-
+- Use a pinch gesture to lift the brush between strokes.
+- Smooth point coordinates to reduce jitter at low frame rates.
